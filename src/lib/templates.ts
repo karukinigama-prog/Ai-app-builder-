@@ -57,8 +57,9 @@ function todoApp(prompt: string): DemoResult {
     <p class="muted" id="count" style="margin-top:14px"></p>
   </div>
 </div>`,
-    `let todos=JSON.parse(localStorage.getItem('todos')||'[]');
-function save(){localStorage.setItem('todos',JSON.stringify(todos));render()}
+    `function load(){try{return JSON.parse(localStorage.getItem('todos')||'[]')}catch(e){return[]}}
+let todos=load();
+function save(){try{localStorage.setItem('todos',JSON.stringify(todos))}catch(e){}render()}
 function add(){const i=document.getElementById('t');const v=i.value.trim();if(!v)return;todos.push({text:v,done:false});i.value='';save()}
 function toggle(n){todos[n].done=!todos[n].done;save()}
 function del(n){todos.splice(n,1);save()}
@@ -156,8 +157,8 @@ function notes(prompt: string): DemoResult {
     <p class="muted" id="s" style="margin-top:8px"></p>
   </div>
 </div>`,
-    `const n=document.getElementById('n');n.value=localStorage.getItem('note')||'';
-n.addEventListener('input',()=>{localStorage.setItem('note',n.value);document.getElementById('s').textContent='Saved ✓ '+new Date().toLocaleTimeString()});`
+    `const n=document.getElementById('n');try{n.value=localStorage.getItem('note')||''}catch(e){}
+n.addEventListener('input',()=>{try{localStorage.setItem('note',n.value)}catch(e){}document.getElementById('s').textContent='Saved ✓ '+new Date().toLocaleTimeString()});`
   );
   return { html, title: "Notes", matched: "notes" };
 }
